@@ -9,7 +9,7 @@ from __future__ import unicode_literals
 __author__ = 'Florian Rhiem (florian.rhiem@gmail.com)'
 __copyright__ = 'Copyright (c) 2013-2024 Florian Rhiem'
 __license__ = 'MIT'
-__version__ = '2.11.0'
+__version__ = '2.11.1'
 
 # By default, GLFW errors will be handled by a pre-defined error callback.
 # Depending on the value of ERROR_REPORTING, this callback will:
@@ -262,7 +262,11 @@ class _GLFWimage(ctypes.Structure):
             self.width, self.height = image.size
             array_type = ctypes.c_ubyte * 4 * (self.width * self.height)
             self.pixels_array = array_type()
-            pixels = image.convert('RGBA').getdata()
+            image = image.convert('RGBA')
+            if hasattr(image, "get_flattened_data"):
+                pixels = image.get_flattened_data()
+            else:
+                pixels = image.getdata()
             for i, pixel in enumerate(pixels):
                 self.pixels_array[i] = pixel
         else:

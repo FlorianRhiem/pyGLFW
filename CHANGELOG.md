@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 For information on changes in GLFW itself, see the [GLFW version history](https://www.glfw.org/changelog.html).
 
+## [2.11.1] - 2026-12-09
+- Avoid using deprecated pillow Image method getdata
+
 ## [2.11.0] - 2026-10-16
 - Improve library loading on Windows
 - Build Windows ARM64 wheels using GitHub actions
